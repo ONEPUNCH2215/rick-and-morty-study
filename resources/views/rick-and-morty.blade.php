@@ -25,15 +25,41 @@
             <div class="error-message">{{ $error }}</div>
         @endif
 
-        @if (empty($characters))
+        @if (empty($characters) && ($localCharacters->isEmpty() ?? true))
             <p class="no-results">No characters found.</p>
         @else
             <div class="character-grid">
+                @foreach ($localCharacters ?? [] as $character)
+                    <div class="character-card">
+                        <div class="card-image">
+                            <img src="{{ $character->image ?? 'https://via.placeholder.com/300x300?text=No+Image' }}" alt="{{ $character->name }}">
+                            <span class="status-badge status-{{ strtolower($character->status ?? 'unknown') }}">
+                                {{ $character->status ?? 'Unknown' }}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">
+                                {{ $character->name }}
+                            </h3>
+                            <p class="card-species">{{ $character->species ?? '-' }}</p>
+                            <div class="card-details">
+                                <p><strong>Gender:</strong> {{ $character->gender ?? '-' }}</p>
+                                <p><strong>Origin:</strong> {{ $character->origin ?? '-' }}</p>
+                                <p><strong>Location:</strong> {{ $character->location ?? '-' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+
+
+                {{-- Public API Characters --}}
                 @foreach ($characters as $character)
                     <div class="character-card">
                         <div class="card-image">
                             <img src="{{ $character['image'] }}" alt="{{ $character['name'] }}">
-                            <span class="status-badge status-{{ strtolower($character['status']) }}">{{ $character['status'] }}</span>
+                            <span class="status-badge status-{{ strtolower($character['status']) }}">
+                                {{ $character['status'] }}
+                            </span>
                         </div>
                         <div class="card-body">
                             <h3 class="card-title">{{ $character['name'] }}</h3>
